@@ -306,6 +306,17 @@
     </a>
   </section>
 
+    <!-- ===================== ANIVERSARIO 19 AÑOS ===================== -->
+  <section class="cc-anniversary-banner" id="aniversario" aria-label="19.º aniversario">
+    <img
+      src="/aniversario/19-aniversario.jpg"
+      alt="19 aniversario — 19 años caminando en gracia"
+      width="1280"
+      height="720"
+      fetchpriority="high"
+    />
+  </section>
+
  
 
   <!-- ===================== CARROUSEL ===================== -->
@@ -394,10 +405,11 @@
     </div>
   </section>
 
-   <!-- ===================== ANIVERSARIO 19 AÑOS ===================== -->
+
+
   <section
     class="cc-section cc-anniversary"
-    id="aniversario"
+    aria-label="Memorias del 19.º aniversario"
     style="--px: {pointerX}%; --py: {pointerY}%;"
     on:mousemove={handleAnnivMouseMove}
   >
@@ -419,7 +431,6 @@
         </p>
       </div>
 
-      <!-- Escenario principal interactivo -->
       <div class="cc-spotlight cc-reveal">
         <div class="cc-spotlight__stage" on:click={() => openLightbox(spotlightIndex)}>
           {#each anniversaryImages as photo}
@@ -450,29 +461,14 @@
 
         <aside class="cc-spotlight__aside">
           <div class="cc-spotlight__controls">
-            <button
-              type="button"
-              class="cc-pill-btn"
-              on:click={() => stepSpotlight(-1)}
-              aria-label="Recuerdo anterior"
-            >
+            <button type="button" class="cc-pill-btn" on:click={() => stepSpotlight(-1)} aria-label="Recuerdo anterior">
               <i class="fa-solid fa-arrow-left"></i>
             </button>
-            <button
-              type="button"
-              class="cc-pill-btn"
-              class:is-active={autoPlayAnniv}
-              on:click={toggleAutoPlay}
-            >
+            <button type="button" class="cc-pill-btn" class:is-active={autoPlayAnniv} on:click={toggleAutoPlay}>
               <i class="fa-solid {autoPlayAnniv ? 'fa-pause' : 'fa-play'}"></i>
               <span>{autoPlayAnniv ? 'Pausar pase' : 'Reproducir'}</span>
             </button>
-            <button
-              type="button"
-              class="cc-pill-btn"
-              on:click={() => stepSpotlight(1)}
-              aria-label="Siguiente recuerdo"
-            >
+            <button type="button" class="cc-pill-btn" on:click={() => stepSpotlight(1)} aria-label="Siguiente recuerdo">
               <i class="fa-solid fa-arrow-right"></i>
             </button>
           </div>
@@ -491,19 +487,13 @@
                 on:click={() => (spotlightIndex = thumb.index)}
                 aria-label={`Seleccionar ${thumb.label}`}
               >
-                <img
-                  src={thumb.src}
-                  alt={thumb.label}
-                  loading="lazy"
-                  on:error={handleImgFallback}
-                />
+                <img src={thumb.src} alt={thumb.label} loading="lazy" on:error={handleImgFallback} />
               </button>
             {/each}
           </div>
         </aside>
       </div>
 
-      <!-- Filtros por capítulo -->
       <div class="cc-chapters cc-reveal" role="group" aria-label="Filtrar recuerdos por etapa">
         {#each chapters as ch}
           <button
@@ -517,7 +507,6 @@
         {/each}
       </div>
 
-      <!-- Cuadrícula con inclinación 3D sutil y transición -->
       {#key selectedChapter}
         <div class="cc-anniversary__grid is-entering">
           {#each filteredAnniv as item, idx}
@@ -534,12 +523,7 @@
               aria-label={`Ver ${item.label}`}
             >
               <div class="cc-anniversary-card__frame">
-                <img
-                  src={item.src}
-                  alt={item.label}
-                  loading="lazy"
-                  on:error={handleImgFallback}
-                />
+                <img src={item.src} alt={item.label} loading="lazy" on:error={handleImgFallback} />
                 <div class="cc-anniversary-card__sheen" aria-hidden="true"></div>
                 <div class="cc-anniversary-card__overlay">
                   <div>
@@ -641,7 +625,6 @@
     </div>
   </section>
 
-  <!-- ===================== LIGHTBOX ANIVERSARIO ===================== -->
   {#if lightboxIndex !== null}
     <div
       class="cc-lightbox"
@@ -651,24 +634,12 @@
       on:click={closeLightbox}
     >
       <div class="cc-lightbox__inner" on:click|stopPropagation>
-        <button
-          type="button"
-          class="cc-lightbox__close"
-          on:click={closeLightbox}
-          aria-label="Cerrar imagen"
-        >
+        <button type="button" class="cc-lightbox__close" on:click={closeLightbox} aria-label="Cerrar imagen">
           <i class="fa-solid fa-xmark"></i>
         </button>
-
-        <button
-          type="button"
-          class="cc-lightbox__nav cc-lightbox__nav--prev"
-          on:click={prevPhoto}
-          aria-label="Foto anterior"
-        >
+        <button type="button" class="cc-lightbox__nav cc-lightbox__nav--prev" on:click={prevPhoto} aria-label="Foto anterior">
           <i class="fa-solid fa-chevron-left"></i>
         </button>
-
         {#key lightboxIndex}
           <img
             src={anniversaryImages[lightboxIndex].src}
@@ -677,16 +648,9 @@
             on:error={handleImgFallback}
           />
         {/key}
-
-        <button
-          type="button"
-          class="cc-lightbox__nav cc-lightbox__nav--next"
-          on:click={nextPhoto}
-          aria-label="Foto siguiente"
-        >
+        <button type="button" class="cc-lightbox__nav cc-lightbox__nav--next" on:click={nextPhoto} aria-label="Foto siguiente">
           <i class="fa-solid fa-chevron-right"></i>
         </button>
-
         <p class="cc-lightbox__caption">
           <span>{anniversaryImages[lightboxIndex].stageLabel}</span> ·
           {anniversaryImages[lightboxIndex].label} ({lightboxIndex + 1} / {anniversaryImages.length})
@@ -850,6 +814,22 @@
     0% { transform: translateY(0); opacity: 1; }
     70% { transform: translateY(14px); opacity: 0; }
     100% { transform: translateY(0); opacity: 0; }
+  }
+
+  /* ===================== BANNER ANIVERSARIO ===================== */
+  .cc-anniversary-banner {
+    width: 100%;
+    overflow: hidden;
+    background: #08275a;
+  }
+
+  .cc-anniversary-banner img {
+    width: 100%;
+    height: auto;
+    max-height: 560px;
+    display: block;
+    object-fit: cover;
+    object-position: center;
   }
 
   /* ===================== ANIVERSARIO 19 AÑOS ===================== */
@@ -1806,6 +1786,32 @@
 
     .cc-spotlight__stage {
       min-height: 250px;
+    }
+
+    .cc-anniversary-poster__center {
+      width: 135px;
+    }
+
+    .cc-anniversary-poster__center strong {
+      font-size: 4.7rem;
+    }
+
+    .cc-anniversary-poster__center small {
+      margin-top: 10px;
+      letter-spacing: 3px;
+    }
+
+    .cc-anniversary-poster__copy {
+      bottom: 8px;
+      width: 92%;
+    }
+
+    .cc-anniversary-poster__copy strong {
+      font-size: 1rem;
+    }
+
+    .cc-anniversary-poster__copy small {
+      letter-spacing: 1.2px;
     }
 
     .cc-anniversary__grid {
